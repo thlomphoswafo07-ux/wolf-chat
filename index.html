@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wolf Century Chat</title>
+  
+  <!-- Link to the PWA manifest configuration -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111a24">
+  
+  <!-- Include Firebase Libraries -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <!-- Clean, Working Audio Element for Message Alerts -->
+  <audio id="notif-sound" src="https://www.soundjay.com/buttons/sounds/button-09a.mp3" preload="auto"></audio>
+  
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NEON GREEN PROGRESS LOADING SCREEN -->
+  <div id="loading-screen" style="display: none;">
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+    <h1 class="main-title-loading">WOLF SANCTUARY CHAT</h1>
+    <p class="author-credit">BY THLOMPHO SWAFO</p>
+  </div>
+
+  <!-- 2. PERMANENT ACCOUNTS REGISTRATION / LOGIN SCREEN -->
+  <div id="auth-container">
+    <h2 id="auth-title">Create Pack Profile</h2>
+    
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    
+    <div id="profile-setup-fields" class="profile-setup-box">
+      <label for="color-picker" style="font-size: 0.85rem; color: #aebac1; display:block; margin-bottom:5px;">Choose Your Pack Color:</label>
+      <select id="color-picker">
+        <option value="#39ff14" style="color:#39ff14; background:#1f2c34;">Neon Green</option>
+        <option value="#00ebff" style="color:#00ebff; background:#1f2c34;">Electric Blue</option>
+        <option value="#ff007f" style="color:#ff007f; background:#1f2c34;">Neon Pink</option>
+        <option value="#ffaa00" style="color:#ffaa00; background:#1f2c34;">Cyber Orange</option>
+        <option value="#b026ff" style="color:#b026ff; background:#1f2c34;">Galactic Purple</option>
+      </select>
+    </div>
+    
+    <button id="auth-primary-btn" onclick="handleAuthSubmit()">Sign Up & Join</button>
+    
+    <p id="auth-toggle-text" style="font-size:0.85rem; color:#aebac1; margin-top:15px; cursor:pointer;" onclick="toggleAuthMode()">
+      Already have an account? Log In
+    </p>
+  </div>
+
+  <!-- 3. PREMIUM DASHBOARD WITH PRIVATE DM CHATS -->
+  <div id="chat-container" style="display: none;">
+    
+    <!-- Left Side: Interactive Active Member Panel -->
+    <div id="chat-sidebar">
+      <div class="sidebar-header">
+        <h3>🐾 THE PACK</h3>
+        <span id="user-counter">Online: 0</span>
+      </div>
+      
+      <div id="public-room-btn" class="room-selector active-room" onclick="switchToPublicChannel()">
+        🌍 Public Pack Chat
+      </div>
+      
+      <p style="font-size: 0.75rem; color: #aebac1; margin: 10px 0 5px 0; font-weight: bold; letter-spacing: 1px;">CLICK NAME TO DM:</p>
+      <div id="active-users-list"></div>
+      
+      <button onclick="logout()" style="background:#b91c1c; font-size:0.8rem; padding:5px; margin-top:auto; width:100%;">🚪 Logout</button>
+    </div>
+
+    <!-- Right Side: Main Communication Hub -->
+    <div id="chat-main">
+      <div id="chat-header">
+        <span id="user-display"></span>
+        <span id="current-room-display" style="font-weight: bold; color: #00ebff;">Room: Public Channel</span>
+        <span id="status-msg" style="color: #00ff00; font-size: 0.85rem;"></span>
+      </div>
+      
+      <div id="messages"></div>
+      
+      <div id="input-area">
+        <input type="text" id="msg-input" placeholder="Type a message or image URL...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+
+      <!-- Admin Panel -->
+      <div id="admin-panel">
+        <button class="btn-clear" onclick="clearChatData()">🧹 Clear Chat History</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Link to external logic file -->
+  <script src="script.js"></script>
+  
+  <!-- Small background script to register the app as an installable PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log("Service Worker Active"));
+    }
+  </script>
+</body>
+</html>

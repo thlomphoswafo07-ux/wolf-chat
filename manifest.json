@@ -1,0 +1,21 @@
+{
+  "short_name": "Wolf Chat",
+  "name": "Wolf Sanctuary Chat Hub",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1590424753042-35677a1e4099?w=192&h=192&fit=crop",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1590424753042-35677a1e4099?w=512&h=512&fit=crop",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#111a24",
+  "theme-color": "#111a24",
+  "display": "standalone",
+  "orientation": "portrait"
+}
